@@ -35,6 +35,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        // Uploaded avatars: loaded by <img>, which cannot send the Bearer token.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/files/**").permitAll()
                         // The WebSocket upgrade carries its token in ?token=, checked by JwtHandshakeInterceptor.
                         .requestMatchers("/ws", "/ws/**").permitAll()
                         .anyRequest().authenticated()
