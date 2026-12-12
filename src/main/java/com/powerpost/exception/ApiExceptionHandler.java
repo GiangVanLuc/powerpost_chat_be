@@ -61,6 +61,22 @@ public class ApiExceptionHandler {
                 "Parameter '" + exception.getParameterName() + "' is required.", request, List.of());
     }
 
+    /** Upload bigger than spring.servlet.multipart.max-file-size. */
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public org.springframework.http.ResponseEntity<ApiErrorResponse> handleUploadTooLarge(
+            org.springframework.web.multipart.MaxUploadSizeExceededException exception, HttpServletRequest request
+    ) {
+        return response(HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE", "The image must be 5 MB or smaller.", request, List.of());
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.support.MissingServletRequestPartException.class)
+    public org.springframework.http.ResponseEntity<ApiErrorResponse> handleMissingPart(
+            org.springframework.web.multipart.support.MissingServletRequestPartException exception, HttpServletRequest request
+    ) {
+        return response(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
+                "Part '" + exception.getRequestPartName() + "' is required.", request, List.of());
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public org.springframework.http.ResponseEntity<ApiErrorResponse> handleDataConflict(
             DataIntegrityViolationException exception, HttpServletRequest request
