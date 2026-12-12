@@ -125,7 +125,7 @@ public class UserService {
         String avatarUrl = user.getAvatarUrl();
         if (request.avatarUrl() != null) {
             avatarUrl = request.avatarUrl().trim();
-            if (!avatarUrl.isEmpty() && !avatarUrl.matches("(?i)^https?://\\S+$")) {
+            if (!avatarUrl.isEmpty() && !avatarUrl.matches("(?i)^https?://\\S+$") && !AvatarService.isOwnAvatarUrl(avatarUrl)) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Avatar URL must start with http:// or https://.");
             }
         }
